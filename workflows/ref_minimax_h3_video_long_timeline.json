@@ -1,0 +1,1378 @@
+{
+  "id": "908d0bfb-e192-4627-9b57-147496e6e2dd",
+  "revision": 0,
+  "last_node_id": 140,
+  "last_link_id": 444,
+  "nodes": [
+    {
+      "id": 47,
+      "type": "H3StudioTimeline",
+      "pos": [
+        -1443.4426195356334,
+        -117.61631068523256
+      ],
+      "size": [
+        1694.2437939876158,
+        554.0415176971555
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "segs.seg_0",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 261
+        },
+        {
+          "name": "segs.seg_1",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 286
+        },
+        {
+          "name": "segs.seg_2",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 299
+        },
+        {
+          "name": "segs.seg_3",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent (all segments → assembler)",
+          "type": "LATENT",
+          "links": [
+            185
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "H3StudioTimeline"
+      },
+      "widgets_values": [
+        true,
+        ""
+      ]
+    },
+    {
+      "id": 51,
+      "type": "H3StudioMediaImport",
+      "pos": [
+        -1566.5870068063036,
+        -1468.3565672294849
+      ],
+      "size": [
+        374.47840108342143,
+        1158
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Image 1",
+          "type": "IMAGE",
+          "links": [
+            408
+          ]
+        },
+        {
+          "name": "Image 2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "Image 3",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "Image 4",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "Image 5",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Image 6",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Image 7",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Image 8",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Image 9",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Video 1",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Video 2",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Video 3",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Video audio 1",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "Video audio 2",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "Video audio 3",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "Audio 1",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "Audio 2",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "Audio 3",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "H3StudioMediaImport"
+      },
+      "widgets_values": [
+        "h3_studio_uploads/minimax_h3_image_t2i_00244__20261212_153604.png",
+        "",
+        "",
+        ""
+      ],
+      "color": "#22303c",
+      "bgcolor": "#d9d9d9"
+    },
+    {
+      "id": 75,
+      "type": "VAELoader",
+      "pos": [
+        -2192.8271638588135,
+        -641.5780835984726
+      ],
+      "size": [
+        545.7669035461422,
+        59.95210354614255
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            184,
+            254
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_audio_vae_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "Minimax-h3\\minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 76,
+      "type": "VAELoader",
+      "pos": [
+        -2192.8271638588135,
+        -778.2799491824557
+      ],
+      "size": [
+        545.7669929077147,
+        70.68880709228529
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            183,
+            253
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_video_vae_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "Minimax-h3\\minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 77,
+      "type": "CLIPLoader",
+      "pos": [
+        -2192.8271638588135,
+        -951.2691041280099
+      ],
+      "size": [
+        540.8866893615723,
+        106.97609645385728
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            252
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen_2.5_vl_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Omnigen2_ComfyUI_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_fp16.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "krea2",
+        "default"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 78,
+      "type": "UNETLoader",
+      "pos": [
+        -2191.527860538476,
+        -1404.1202392569596
+      ],
+      "size": [
+        536.3126055447665,
+        89.47038500532676
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            108
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 81,
+      "type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+      "pos": [
+        -2086.532695474735,
+        -523.678471832558
+      ],
+      "size": [
+        320.323828125,
+        26
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 109
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            251
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "1.4.9",
+        "Node name for S&R": "MiniMaxH3MemoryEfficientSageAttentionPatch"
+      },
+      "widgets_values": [],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 83,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -2192.8271638588135,
+        -1259.984117565262
+      ],
+      "size": [
+        537.1865835887556,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 108
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            106
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "minimax h3\\minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
+        0.85
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 84,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -2192.8271638588135,
+        -1111.971059073565
+      ],
+      "size": [
+        539.2726982244321,
+        93.47679373723827
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            109
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "minimax h3\\minimax_h3_turbo_4step_comfyui_pruned.safetensors",
+        0.55
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 96,
+      "type": "ResolutionAndRatio",
+      "pos": [
+        -1782.6098327176896,
+        20.71552444526416
+      ],
+      "size": [
+        291.6566,
+        300
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            255
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            256
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_resolution-and-ratio",
+        "ver": "1.0.0",
+        "Node name for S&R": "ResolutionAndRatio"
+      },
+      "widgets_values": [
+        480,
+        608,
+        15,
+        19,
+        29.822183508643985,
+        false,
+        false,
+        "Custom",
+        "512x512\n512x768\n768x768\n1024x1024\n896x1216\n1216x896\n1088x1920\n1920x1088\n1152x1536\n1536x1152\n1536x2048\n2048x1536\n2048x2048"
+      ]
+    },
+    {
+      "id": 97,
+      "type": "CreateVideo",
+      "pos": [
+        -689.2513473077563,
+        573.0425696193246
+      ],
+      "size": [
+        270,
+        174
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 186
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 187
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            182
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": 98,
+      "type": "SaveVideo",
+      "pos": [
+        -337.5495078570648,
+        573.0425696193246
+      ],
+      "size": [
+        270,
+        464
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 182
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/ComfyUI",
+        "auto",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 99,
+      "type": "H3StudioAssemble",
+      "pos": [
+        -1144.822913320948,
+        573.0425696193246
+      ],
+      "size": [
+        373.8697265625,
+        414
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 183
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 184
+        },
+        {
+          "name": "timeline_latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 185
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Video frames",
+          "type": "IMAGE",
+          "links": [
+            186
+          ]
+        },
+        {
+          "name": "Audio",
+          "type": "AUDIO",
+          "links": [
+            187
+          ]
+        },
+        {
+          "name": "video latent",
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "name": "audio latent",
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "name": "video (AV combined)",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "H3StudioAssemble"
+      },
+      "widgets_values": [
+        false,
+        true,
+        "h3_studio/final",
+        32,
+        32,
+        ""
+      ]
+    },
+    {
+      "id": 112,
+      "type": "H3StudioContextKSampler",
+      "pos": [
+        -1127.875784431388,
+        -1506.7787553479181
+      ],
+      "size": [
+        430.28387510816617,
+        1298
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 251
+        },
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 252
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 253
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 254
+        },
+        {
+          "name": "context_latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 255
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 256
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 408
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model (passthrough)",
+          "type": "MODEL",
+          "links": [
+            277
+          ]
+        },
+        {
+          "name": "clip (passthrough)",
+          "type": "CLIP",
+          "links": [
+            278
+          ]
+        },
+        {
+          "name": "vae (passthrough)",
+          "type": "VAE",
+          "links": [
+            279
+          ]
+        },
+        {
+          "name": "audio_vae (passthrough)",
+          "type": "VAE",
+          "links": [
+            280
+          ]
+        },
+        {
+          "name": "latent (for next segment)",
+          "type": "LATENT",
+          "links": [
+            261,
+            281
+          ]
+        },
+        {
+          "name": "Video frames",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "video (AV combined)",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "H3StudioContextKSampler"
+      },
+      "widgets_values": [
+        "subject_definitions: First-person POV skateboarding, foreground showing white sneakers with blue side stripes and white socks on a black grip-tape skateboard deck with beige baggy pants, looking down into a curved concrete skate bowl with red and green coping, surrounded by metal fencing, green grass, trees, buildings, and a blue sky with scattered white clouds. Wide-angle lens, realistic photography.\n\nsummary\n[reference generation] ~6-second POV skateboarding video rolling forward from the bowl edge into the upper concrete slope, ending as the board enters the curved bowl transition.\n\nretention_analysis\n: fully_preserved (white and blue sneakers, beige pants, black skateboard deck), fully_preserved (concrete bowl, red and green coping, surrounding park, sky and clouds), attribute_transfer (forward rolling motion and slight deck vibration).\nVideo Style: fully_preserved —— realistic style with natural daylight and concrete texture.\n\ndetailed_description\nShot 1\nCamera: First-person wide-angle lens angled downward toward the skateboard and concrete bowl, moving smoothly forward.\nAction: From the starting stance near the bowl edge, the skateboard rolls forward onto the upper concrete curve with steady wheel roll and subtle deck vibration. At the end of the shot, the board reaches the curved transition wall of the bowl, poised to sweep along the curve.\nEnvironment: Bright daytime concrete skatepark with red and green coping, metal perimeter fences, green lawn, distant trees and low buildings, and a blue sky with fluffy white clouds.\n\noverall_soundscape\nCrisp urethane wheel roll on smooth concrete and faint shoe-to-grip contact, clean audio with zero wind noise or low-end rumble.\n\nnon_diegetic_music\nLight instrumental acoustic music: delicate fingerpicked acoustic guitar with airy high bell chimes, bright and clear with no bass or drums.",
+        "",
+        1,
+        6,
+        1344,
+        768,
+        1522074891,
+        "fixed",
+        5,
+        1,
+        "euler",
+        "sgm_uniform",
+        39,
+        ""
+      ],
+      "color": "#22303c",
+      "bgcolor": "#1b242e"
+    },
+    {
+      "id": 114,
+      "type": "H3StudioContextKSampler",
+      "pos": [
+        -662.5070868665946,
+        -1506.7787553479181
+      ],
+      "size": [
+        426.62265625,
+        1298.9824610647456
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 277
+        },
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 278
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 279
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 280
+        },
+        {
+          "name": "context_latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 281
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model (passthrough)",
+          "type": "MODEL",
+          "links": [
+            294
+          ]
+        },
+        {
+          "name": "clip (passthrough)",
+          "type": "CLIP",
+          "links": [
+            295
+          ]
+        },
+        {
+          "name": "vae (passthrough)",
+          "type": "VAE",
+          "links": [
+            296
+          ]
+        },
+        {
+          "name": "audio_vae (passthrough)",
+          "type": "VAE",
+          "links": [
+            297
+          ]
+        },
+        {
+          "name": "latent (for next segment)",
+          "type": "LATENT",
+          "links": [
+            286,
+            298
+          ]
+        },
+        {
+          "name": "Video frames",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "video (AV combined)",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "H3StudioContextKSampler"
+      },
+      "widgets_values": [
+        "subject_definitions: First-person POV skateboarding, foreground showing the white and blue sneakers, beige baggy pants, and black skateboard deck carving along the curved concrete bowl wall with red and green coping, with consistent surrounding park, trees, buildings, and bright sky. Wide-angle lens, realistic photography.\n\nsummary\n[reference generation] ~6-second POV skateboarding video carving smoothly through the curved bowl transition with a gentle lean, ending in a steady glide along the lower concrete wall.\n\nretention_analysis\n: fully_preserved (sneakers, beige pants, and black skateboard deck), fully_preserved (concrete bowl surfaces, coping, park surroundings, and sky lighting), attribute_transfer (smooth curved carve and subtle camera banking).\nVideo Style: fully_preserved —— realistic style with crisp concrete grain and natural daylight.\n\ndetailed_description\nShot 2\nCamera: First-person wide-angle lens following the board's forward motion with a gentle, natural tilt along the concrete curve.\nAction: Moving through the curved bowl transition, the skateboard leans slightly and carves a smooth arc along the concrete wall as the surrounding bowl edge and fence shift smoothly across the frame. At the end of the shot, the board levels out into a steady glide along the lower concrete wall.\nEnvironment: Consistent concrete skatepark bowl with red and green coping, surrounding metal fences, green grass, distant trees, buildings, and bright daytime sky.\n\n\noverall_soundscape\nCrisp urethane wheel roll on smooth concrete and faint shoe-to-grip contact,\n\nnon_diegetic_music\nnon。",
+        "",
+        2,
+        6,
+        1344,
+        768,
+        3503036829,
+        "fixed",
+        5,
+        1,
+        "euler",
+        "sgm_uniform",
+        39,
+        ""
+      ],
+      "color": "#22303c",
+      "bgcolor": "#1b242e"
+    },
+    {
+      "id": 116,
+      "type": "H3StudioContextKSampler",
+      "pos": [
+        -197.13838930180117,
+        -1506.7787553479181
+      ],
+      "size": [
+        426.62265625,
+        1299.010076349432
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 294
+        },
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 295
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 296
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 297
+        },
+        {
+          "name": "context_latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 298
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model (passthrough)",
+          "type": "MODEL",
+          "links": []
+        },
+        {
+          "name": "clip (passthrough)",
+          "type": "CLIP",
+          "links": []
+        },
+        {
+          "name": "vae (passthrough)",
+          "type": "VAE",
+          "links": []
+        },
+        {
+          "name": "audio_vae (passthrough)",
+          "type": "VAE",
+          "links": []
+        },
+        {
+          "name": "latent (for next segment)",
+          "type": "LATENT",
+          "links": [
+            299
+          ]
+        },
+        {
+          "name": "Video frames",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "Audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "video (AV combined)",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "H3StudioContextKSampler"
+      },
+      "widgets_values": [
+        "subject_definitions: First-person POV skateboarding, foreground showing the white and blue sneakers, beige baggy pants, and black skateboard deck rolling smoothly along the concrete bowl, with the curving concrete bowl, coping, park surroundings, and bright cloudy sky in view. Wide-angle lens, realistic photography.\n\nsummary\n[reference generation] ~6-second POV skateboarding video rolling smoothly forward along the concrete bowl, finishing with a clear view of the bowl curve and open sky.\n\nretention_analysis\n: fully_preserved (sneakers, beige pants, and black skateboard deck), fully_preserved (concrete bowl, coping, park elements, and sky), attribute_transfer (steady forward rolling motion).\nVideo Style: fully_preserved —— realistic documentary style with natural sunlight.\n\ndetailed_description\nShot 3\nCamera: First-person wide-angle lens moving smoothly forward with a calm, steady pace.\nAction: Rolling steadily along the concrete surface, the skateboard maintains a clean line with light, even wheel motion while the curved concrete wall and coping pass by smoothly. Near the end, the camera settles into a smooth forward glide showing the curving bowl and bright sky.\nEnvironment: Sunny daytime concrete skatepark with red and green coping, metal fences, green lawn, distant trees and buildings, and a blue sky with white clouds.\n\n\noverall_soundscape\nCrisp urethane wheel roll on smooth concrete and faint shoe-to-grip contact,\n\nnon_diegetic_music\nnon。",
+        "",
+        3,
+        6,
+        1344,
+        768,
+        1514005759,
+        "fixed",
+        5,
+        1,
+        "euler",
+        "sgm_uniform",
+        39,
+        ""
+      ],
+      "color": "#22303c",
+      "bgcolor": "#1b242e"
+    }
+  ],
+  "links": [
+    [
+      106,
+      83,
+      0,
+      84,
+      0,
+      "MODEL"
+    ],
+    [
+      108,
+      78,
+      0,
+      83,
+      0,
+      "MODEL"
+    ],
+    [
+      109,
+      84,
+      0,
+      81,
+      0,
+      "MODEL"
+    ],
+    [
+      186,
+      99,
+      0,
+      97,
+      0,
+      "IMAGE"
+    ],
+    [
+      187,
+      99,
+      1,
+      97,
+      1,
+      "AUDIO"
+    ],
+    [
+      183,
+      76,
+      0,
+      99,
+      0,
+      "VAE"
+    ],
+    [
+      184,
+      75,
+      0,
+      99,
+      1,
+      "VAE"
+    ],
+    [
+      185,
+      47,
+      0,
+      99,
+      2,
+      "LATENT"
+    ],
+    [
+      182,
+      97,
+      0,
+      98,
+      0,
+      "VIDEO"
+    ],
+    [
+      251,
+      81,
+      0,
+      112,
+      0,
+      "MODEL"
+    ],
+    [
+      252,
+      77,
+      0,
+      112,
+      1,
+      "CLIP"
+    ],
+    [
+      253,
+      76,
+      0,
+      112,
+      2,
+      "VAE"
+    ],
+    [
+      254,
+      75,
+      0,
+      112,
+      3,
+      "VAE"
+    ],
+    [
+      255,
+      96,
+      0,
+      112,
+      7,
+      "INT"
+    ],
+    [
+      256,
+      96,
+      1,
+      112,
+      8,
+      "INT"
+    ],
+    [
+      261,
+      112,
+      4,
+      47,
+      0,
+      "LATENT"
+    ],
+    [
+      277,
+      112,
+      0,
+      114,
+      0,
+      "MODEL"
+    ],
+    [
+      278,
+      112,
+      1,
+      114,
+      1,
+      "CLIP"
+    ],
+    [
+      279,
+      112,
+      2,
+      114,
+      2,
+      "VAE"
+    ],
+    [
+      280,
+      112,
+      3,
+      114,
+      3,
+      "VAE"
+    ],
+    [
+      281,
+      112,
+      4,
+      114,
+      4,
+      "LATENT"
+    ],
+    [
+      286,
+      114,
+      4,
+      47,
+      1,
+      "LATENT"
+    ],
+    [
+      294,
+      114,
+      0,
+      116,
+      0,
+      "MODEL"
+    ],
+    [
+      295,
+      114,
+      1,
+      116,
+      1,
+      "CLIP"
+    ],
+    [
+      296,
+      114,
+      2,
+      116,
+      2,
+      "VAE"
+    ],
+    [
+      297,
+      114,
+      3,
+      116,
+      3,
+      "VAE"
+    ],
+    [
+      298,
+      114,
+      4,
+      116,
+      4,
+      "LATENT"
+    ],
+    [
+      299,
+      116,
+      4,
+      47,
+      2,
+      "LATENT"
+    ],
+    [
+      408,
+      51,
+      0,
+      112,
+      9,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "Group",
+      "bounding": [
+        -2202.827163858813,
+        -1474.1202392569596,
+        565.7669929077147,
+        1039.8387259485214
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5131581182307069,
+      "offset": [
+        3379.5551383411466,
+        1614.2823834686412
+      ]
+    },
+    "frontendVersion": "1.34.9",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
