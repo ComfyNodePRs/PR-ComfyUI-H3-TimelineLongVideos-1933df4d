@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6f7a87" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ar-loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#c99b3f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="340" fill="#0f1115"/>
+
+  <text x="16" y="30" font-size="15" font-weight="600" fill="#e6e9ee">Building one long take, segment by segment</text>
+  <text x="16" y="48" font-size="10" fill="#8b96a3">Each segment can be re-rolled until you like it — then approve it and continue</text>
+
+  <!-- segments -->
+  <rect x="40" y="72" width="120" height="66" rx="8" fill="#20402c" stroke="#3fa65c"/>
+  <text x="54" y="96" font-size="11" fill="#bfe6cd">Segment 1</text>
+  <text x="54" y="114" font-size="9" fill="#7fb392">6.2 s · approved</text>
+
+  <rect x="200" y="72" width="120" height="66" rx="8" fill="#20402c" stroke="#3fa65c"/>
+  <text x="214" y="96" font-size="11" fill="#bfe6cd">Segment 2</text>
+  <text x="214" y="114" font-size="9" fill="#7fb392">7.4 s · approved</text>
+
+  <rect x="360" y="72" width="120" height="66" rx="8" fill="#3a3020" stroke="#c99b3f"/>
+  <text x="374" y="96" font-size="11" fill="#e8cf9e">Segment 3</text>
+  <text x="374" y="114" font-size="9" fill="#c0a271">in progress…</text>
+
+  <rect x="520" y="72" width="120" height="66" rx="8" fill="#1a1e23" stroke="#4a5158" stroke-dasharray="4 3"/>
+  <text x="534" y="96" font-size="11" fill="#8b96a3">Segment N</text>
+  <text x="534" y="114" font-size="9" fill="#6f7a87">repeat as needed</text>
+
+  <!-- arrows between segments -->
+  <line x1="162" y1="105" x2="196" y2="105" stroke="#6f7a87" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="322" y1="105" x2="356" y2="105" stroke="#6f7a87" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="482" y1="105" x2="516" y2="105" stroke="#6f7a87" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- candidates of segment 3 -->
+  <text x="360" y="160" font-size="9" fill="#8b96a3">candidates</text>
+  <rect x="360" y="168" width="34" height="34" rx="4" fill="#2a323b" stroke="#3fa65c"/>
+  <rect x="399" y="168" width="34" height="34" rx="4" fill="#232a31" stroke="#313a44"/>
+  <rect x="438" y="168" width="34" height="34" rx="4" fill="#232a31" stroke="#313a44"/>
+  <rect x="477" y="168" width="34" height="34" rx="4" fill="#1a1e23" stroke="#3a424b" stroke-dasharray="3 3"/>
+
+  <!-- redo loop -->
+  <path d="M513,185 A79,26 0 1 1 356,185" fill="none" stroke="#c99b3f" stroke-width="1.6" marker-end="url(#ar-loop)"/>
+  <text x="414" y="231" font-size="9.5" fill="#c9a580" text-anchor="middle">not satisfied? redo this segment</text>
+
+  <!-- notes -->
+  <text x="16" y="266" font-size="10" fill="#8b96a3">Each segment continues from the previous one's pinned tail (context_frames).</text>
+  <text x="16" y="282" font-size="10" fill="#8b96a3">Only the selected candidate of each segment goes into the final cut.</text>
+
+  <!-- legend -->
+  <circle cx="21" cy="307" r="5" fill="#3fa65c"/>
+  <text x="33" y="311" font-size="9" fill="#8b96a3">approved</text>
+  <circle cx="111" cy="307" r="5" fill="#c99b3f"/>
+  <text x="123" y="311" font-size="9" fill="#8b96a3">in progress</text>
+  <circle cx="213" cy="307" r="5" fill="#1a1e23" stroke="#4a5158"/>
+  <text x="225" y="311" font-size="9" fill="#8b96a3">not generated yet</text>
+</svg>
