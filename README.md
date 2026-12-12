@@ -162,4 +162,9 @@ loses your candidates.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+No license is attached to this project. The code is provided as is, for personal use; it is not
+licensed for redistribution, resale or use in commercial products. Contact the author
+(`SamLiu1000`) if you need permission.
+
+未附带任何开源许可证。代码按"现状"提供，仅供个人使用，未授权再分发、转售或用于商业产品；
+需要授权请与作者联系。
