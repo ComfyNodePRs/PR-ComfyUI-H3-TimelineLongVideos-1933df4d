@@ -1060,19 +1060,19 @@ function pruneAutogrowInputs(node) {
   const mediaIdx = node.inputs.findIndex((i) => i.name === "media" && i.link == null);
   if (mediaIdx >= 0) node.removeInput(mediaIdx);
   // 旧版 schema / 历史工作流留下的裸名槽（ref_image_0，无组前缀）：核心
-  // 的 Autogrow 不会把它们归组，执行时原样传给后端 → "unexpected keyword
-  // argument ref_image_0"。已连接的重命名成组前缀名（连线不动），未连接
-  // 的直接删除。
+  // 的 Autogrow 建口时用的是裸名，执行时按组前缀解析，所以统一升成组名。
+  //
+  // 以前这里把"未连接的裸槽"直接删掉，副作用很致命：核心每组**只建 1 个**口
+  // （min=0 → 按 (min||1) 建），删掉之后这组就一个口都不剩 —— ref_audios /
+  // ref_video_audios 只要用户没连过，就再也找不到音频入口（想连也没口可连）。
+  // 现在改成只重命名、不删除，交给下面的组内修剪统一保留"已连 + 1 个空槽"。
   const bareGroup = {
     ref_image: "ref_images", ref_video: "ref_videos",
     ref_video_audio: "ref_video_audios", ref_audio: "ref_audios",
   };
-  for (let idx = node.inputs.length - 1; idx >= 0; idx--) {
-    const inp = node.inputs[idx];
+  for (const inp of node.inputs) {
     const m = /^(ref_image|ref_video_audio|ref_video|ref_audio)_(\d+)$/.exec(inp.name);
-    if (!m) continue;
-    if (inp.link != null) inp.name = `${bareGroup[m[1]]}.${m[1]}_${m[2]}`;
-    else node.removeInput(idx);
+    if (m) inp.name = `${bareGroup[m[1]]}.${m[1]}_${m[2]}`;
   }
   const groups = new Map(); // group -> [{inp, idx, n}]
   node.inputs.forEach((inp, idx) => {
@@ -1095,6 +1095,21 @@ function pruneAutogrowInputs(node) {
     if (nextN < maxN && !slots.some((s) => s.n === nextN && s.inp.link == null)) {
       node.addInput(`${prefix}${nextN}`, type);
     }
+  }
+  // 兜底：四组各自至少留一个空槽。核心只在节点创建时按 (min||1) 建一个口，
+  // 一旦被历史逻辑删掉、或从别的工作流恢复时缺组，这里补回来 —— 保证
+  // 「图片 / 视频 / 视频音轨 / 音频」四个入口永远可见。
+  const GROUP_TYPE = {
+    ref_images: "IMAGE", ref_videos: "IMAGE",
+    ref_video_audios: "AUDIO", ref_audios: "AUDIO",
+  };
+  const GROUP_SUB = {
+    ref_images: "ref_image", ref_videos: "ref_video",
+    ref_video_audios: "ref_video_audio", ref_audios: "ref_audio",
+  };
+  for (const g of Object.keys(GROUP_TYPE)) {
+    if (node.inputs.some((i) => i.name.startsWith(g + "."))) continue;
+    node.addInput(`${g}.${GROUP_SUB[g]}_0`, GROUP_TYPE[g]);
   }
 }
 
