@@ -1,7 +1,7 @@
 [project]
 name = "h3-timeline-long-videos"
 description = "Turn MiniMax H3 into a long-video studio: a timeline canvas, chained context samplers with per-segment candidates, and one-click seamless assembly with audio."
-version = "1.0.1"
+version = "1.0.2"
 requires-python = ">=3.10"
 dependencies = [
     "av>=12.0.0",

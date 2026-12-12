@@ -1,0 +1,3 @@
+# Assets are referenced from the README via raw.githubusercontent URLs,
+# so they don't need to ship inside the registry package.
+assets/
