@@ -1,9 +1,11 @@
 # H3 Timeline Long Videos
 
+**English** · [简体中文](README.zh-CN.md)
+
 Make MiniMax H3 hold a long take: split a film into chained segments, each one continuing the
 previous segment's motion, then stitch them into a single MP4 with clean audio.
 
-![H3 Timeline Hub panel](https://raw.githubusercontent.com/SamLiu1000/ComfyUI-H3-TimelineLongVideos/main/assets/timeline-hub.png)
+![H3 Timeline Hub panel](https://raw.githubusercontent.com/SamLiu1000/ComfyUI-H3-TimelineLongVideos/main/assets/timeline-hub-en.png)
 
 ## Nodes
 
@@ -35,14 +37,6 @@ comfy node install h3-timeline-long-videos     # or search in ComfyUI Manager
 
 Manual: clone into `ComfyUI/custom_nodes/` and restart. Requires ComfyUI ≥ 0.30.0 (MiniMax H3
 support), `av`, `imageio-ffmpeg`.
-
-## 中文速览
-
-- **模型总对接**：四个模型接一次，分发给所有段。
-- **分段节点**：一列一段，接上一段 `latent` 即自动续接；`seconds` 是本段新增内容的时长。
-- **时间轴枢纽**：面板本体就是时间轴，可单段重跑、挑候选、一键出片（见上图）。
-- **汇总拼接**：按段流式解码拼接，峰值显存只等于一段，接缝已做去咔哒处理。
-- **`context_frames`**：钉住上一段尾部的帧数（39/90/141/192/243），越大衔接越稳、重复内容越多。
 
 No license is attached. The code is provided as is, for personal use; not licensed for
 redistribution or commercial use. Contact `SamLiu1000` if you need permission.
