@@ -1,5 +1,4 @@
 name: Publish to Comfy registry
-
 on:
   workflow_dispatch:
   push:
@@ -17,20 +16,13 @@ jobs:
     name: Publish Custom Node to registry
     runs-on: ubuntu-latest
     if: ${{ github.repository_owner == 'SamLiu1000' }}
-    env:
-      # secrets 不能直接用在 steps.if（会报 Unrecognized named-value: 'secrets'），
-      # 先经 job 级 env 中转，step 里判断 env。
-      REGISTRY_ACCESS_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
-
     steps:
       - name: Check out code
         uses: actions/checkout@v4
         with:
           submodules: true
-
-      # 未配置 REGISTRY_ACCESS_TOKEN 时跳过，避免改版本号后 CI 报红。
       - name: Publish Custom Node
-        if: ${{ env.REGISTRY_ACCESS_TOKEN != '' }}
         uses: Comfy-Org/publish-node-action@v1
         with:
+          ## Add your own personal access token to your Github Repository secrets and reference it here.
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
