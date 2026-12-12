@@ -1,0 +1,27 @@
+[project]
+name = "h3-timeline-long-videos"
+description = "Turn MiniMax H3 into a long-video studio: a timeline canvas, chained context samplers with per-segment candidates, and one-click seamless assembly with audio."
+version = "1.0.0"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+    "av>=12.0.0",
+    "imageio-ffmpeg>=0.4.9",
+]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Environment :: GPU :: NVIDIA CUDA",
+]
+
+[project.urls]
+Repository = "https://github.com/SamLiu1000/ComfyUI-H3-TimelineLongVideos"
+#  Used by Comfy Registry https://registry.comfy.org
+Documentation = "https://github.com/SamLiu1000/ComfyUI-H3-TimelineLongVideos/blob/main/README.md"
+"Bug Tracker" = "https://github.com/SamLiu1000/ComfyUI-H3-TimelineLongVideos/issues"
+
+[tool.comfy]
+PublisherId = "samliu"
+DisplayName = "H3 Timeline Long Videos"
+Icon = ""
+includes = []
+requires-comfyui = ">=0.30.0"

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# WorkBuddy / local memory & tooling
+.workbuddy/
+
+# ComfyUI runtime artifacts (never commit generated media)
+output/
+temp/
+input/
+*.mp4
+*.webm
+*.wav
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
